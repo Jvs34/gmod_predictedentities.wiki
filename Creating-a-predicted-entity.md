@@ -55,3 +55,64 @@ And as usual, for a spawnable entity ( at least in the case of sandbox ) we need
 	end
 
 Note the addition of ent:SetSlotName, by default you can only carry one of the same item, but you can of course dynamically change it there.
+
+Even though it is not ordered like this in the file, we need to define the datatable variables first.
+
+	function ENT:SetupDataTables()
+		BaseClass.SetupDataTables( self )
+		self:DefineNWVar( "Bool" , "DoLongJump" )
+		self:DefineNWVar( "Bool" , "LongJumping" )
+		
+		self:DefineNWVar( "Float" , "LongJumpSpeed" , true , "The speed to apply on a long jump" , 1 , 1000 )
+		self:DefineNWVar( "Float" , "LongJumpAnimCycle" )
+	end
+
+We use an utility function from the entity base itself that handles the IDs on its own, of course keep in mind that dtvars are not infinite.
+The third argument of DefineNWVar is to allow that variable to be editable or not, by default these variables are not editable ( by the user, that is ).
+
+	function ENT:Initialize()
+		BaseClass.Initialize( self )
+		if SERVER then
+			self:SetInButton( IN_JUMP )
+			self:SetModel( "models/thrusters/jetpack.mdl" )
+			self:InitPhysics()
+			self:SetLongJumpSpeed( 550 )
+			
+			self:SetMaxHealth( 100 )
+			self:SetHealth( self:GetMaxHealth() )
+		end
+	end
+
+
+After setting the model we will need to call InitPhysics(), which is an utility function which we'll only need to call once here, as picking up and dropping an entity will properly remove the physics and initialize them when necessary.
+The InButton is a special variable that is needed in some cases, if we need our entity to respond to that particular button, with self:IsKeyDown, I'll explain that in another page.
+
+	function ENT:Think()
+		return BaseClass.Think( self )
+	end
+
+This is not needed but we need to call the baseclass' think last.
+
+I will be skipping the animation parts of the entity.
+So now we have our entity, we need to make it do something.
+
+	function ENT:PredictedSetupMove( owner , data )
+		
+		if self:GetLongJumping() and owner:OnGround() then
+			self:ResetVars()
+		end
+
+		if not self:GetDoLongJump() and owner:OnGround() and not owner:Crouching() and owner:KeyDown( IN_DUCK ) and self:WasKeyPressed( data ) and owner:WaterLevel() == 0 then
+			if data:GetVelocity():Length2D() > owner:GetWalkSpeed() / 4 then
+				owner:SetGroundEntity( NULL )
+				self:SetDoLongJump( true )
+			end
+		end
+		
+
+		if self:GetLongJumping() then
+			owner:SetGroundEntity( NULL )
+		end
+	end
+
+This function corresponds to SetupMove, and in our case we use it to check if the player is crouch-jumping, and if he is, we initiate the longjump, but we won't add the velocity here just yet.
