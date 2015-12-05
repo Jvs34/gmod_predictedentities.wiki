@@ -69,3 +69,8 @@ Similar to the viewmodel drawing hook, this uses the same depth modifiers as to 
 This function is ideal if you want to show something like a shoulder mounted cannon without having to rely on a viewmodel to be present ( and also to ignore the viewmodel's view bobbing )
 
 **The default behavior of this function is to do nothing.**
+
+### :large_orange_diamond: ENT:Draw( flags )
+You should know what this function does, regardless, this function is called both when the entity is not picked up and when it's attached to the player.
+
+**The default behaviour of this function is to call self:DrawModel()**
