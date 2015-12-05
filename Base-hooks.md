@@ -33,3 +33,10 @@ Called when the player wants to pickup this entity, return false to stop the pic
 This is not called when the pickup is forced, which is why this function does not have that argument.
 
 **The default behavior of this function is to do nothing.**
+
+### :large_blue_circle: ENT:CanDrop( ply )
+Called when the player wants to drop this entity, return false to stop the drop.
+
+This is not called when the drop is forced, which is why this function does not have that argument.
+
+**The default behavior of this function is to do nothing.**
