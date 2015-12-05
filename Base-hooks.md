@@ -26,3 +26,10 @@ Same as above, but only called when "Key" is modified, which is the button on th
 This function is not called if the button is deemed not allowed in the first place ( used by ENT.KeyAllowedFlags )
 
 **The default behavior of this function is to only allow editing by the owning player or by anyone when not carried.**
+
+### :large_blue_circle: ENT:CanAttach( ply )
+Called when the player wants to pickup this entity, return false to stop the pickup.
+
+This is not called when the pickup is forced, which is why this function does not have that argument.
+
+**The default behavior of this function is to do nothing.**
