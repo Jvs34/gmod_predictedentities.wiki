@@ -57,3 +57,15 @@ Called during prediction or normal entity hook, but never for both at the same t
 You should play your looping sounds here, based on your networked variables.
 
 **The default behavior of this function is to do nothing.**
+
+### :large_orange_diamond: ENT:DrawOnViewModel( ply , vm , hands )
+Called when the viewmodel is drawn, useful when you want to show something on the player's viewmodel.
+
+**The default behavior of this function is to do nothing.**
+
+### :large_orange_diamond: ENT:DrawFirstPerson( ply , origin , angles , fov )
+Similar to the viewmodel drawing hook, this uses the same depth modifiers as to not clip anything that is drawn here trough objects.
+
+This function is ideal if you want to show something like a shoulder mounted cannon without having to rely on a viewmodel to be present ( and also to ignore the viewmodel's view bobbing )
+
+**The default behavior of this function is to do nothing.**
