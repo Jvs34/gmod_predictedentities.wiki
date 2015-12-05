@@ -190,4 +190,6 @@ The reason we're doing this is that it using CalcAbsolutePosition is not always 
 
 This is the easiest case I could think of for an example of this entity base.
 
-Of course, being an entity base , you could do some fancy things like making the entity continuing to function on its own after being dropped, like the jetpack does. 
+Of course, being an entity base , you could do some fancy things like making the entity continuing to function on its own after being dropped, like the jetpack does.
+
+Also, there's other entity hooks for this entity base that are not covered in this page, if you wish to know more, head over to [[Base hooks|Base-hooks]] 
