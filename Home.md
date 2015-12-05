@@ -12,4 +12,4 @@ As funny as that sounds, cleanliness mostly, you don't want hooks dangling aroun
 Plus, this entity base was coded mainly for entities that can change owners and keep their variables intact, just like a weapon, but in pickup form.
 
 # Ok cool, how do I make one?
-Head over to [[Creating a predicted entity|creatingentity]] 
+Head over to [[Creating a predicted entity|Creating-a-predicted-entity]] 
