@@ -4,7 +4,7 @@ Also, since commands can either be clientside or serverside, makes them pretty a
 
 That's why the entity base comes with a way to assign an arbitrary key on the user's keyboard/mouse/gamepad to trigger a specific action.
 
-The way it works is to trigger a specific [IN_](http://wiki.garrysmod.com/page/Enums/IN) button whenever that user button is pressed, which then you will check in your entity.
+The way it works is to trigger a specific [IN_](http://wiki.garrysmod.com/page/Enums/IN) button whenever that user button is pressed ( which is basically what the +moveleft and etc bindings do anyway ), which then you will check in your entity.
 
 In most cases you would want the IN button to be one that nobody has a binding for, for instance, IN_GRENADE1, which would usually require the user to bind +grenade1 to a button.
 
