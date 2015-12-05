@@ -74,3 +74,29 @@ This function is ideal if you want to show something like a shoulder mounted can
 You should know what this function does, regardless, this function is called both when the entity is not picked up and when it's attached to the player.
 
 **The default behaviour of this function is to call self:DrawModel()**
+
+### :large_orange_diamond: :large_blue_diamond: ENT:Think()
+Called when the entity thinks on its own, you should call your non-player equipped logic here.
+
+You should always call the baseclass function here as it does some important checks.
+
+**The default behavior of this function is to do some internal checks about prediction and the looping sounds function.**
+
+### :large_orange_diamond: :large_blue_diamond: ENT:HandleMainActivityOverride( ply , velocity )
+Called when the main activity of the player needs to be configured, return the ideal ACTIVITY and ideal SEQUENCE.
+
+**The default behavior of this function is to do nothing.**
+
+### :large_orange_diamond: :large_blue_diamond: ENT:HandleUpdateAnimationOverride( ply , velocity , maxseqgroundspeed )
+Called after HandleMainActivityOverride to configure the movement parameters and other gestures.
+
+Return true to override the default behavior from the main hook.
+
+**The default behavior of this function is to do nothing.**
+
+### :large_orange_diamond: :large_blue_diamond: HandleAnimationEventOverride( ply , event , data )
+Called when an animation event has been triggered, return the ACTIVITY you want to be played instead, or just play the gesture here yourself.
+
+Return ACT_INVALID when you find your event and data to stop other hooks from handling it.
+
+**The default behavior of this function is to do nothing.**
