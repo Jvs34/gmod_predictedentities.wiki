@@ -1,18 +1,18 @@
 There's some hooks that you don't really want to touch to keep the functionality of the predicted entity base, so here we will only cover the ones that are supposed to be overridden.
 
-### :large_blue_circle: ENT:OnAttach( ply , forced )
+### :large_blue_diamond: ENT:OnAttach( ply , forced )
 Called when this entity is finally attached to a player, you should use this function to prepare your variables for player use, of course, you want to keep the ones that should be persistent across players intact ( such as the fuel or ammo ).
 
 **The default behavior of this function is to do nothing.**
 
-### :large_blue_circle: ENT:OnDrop( ply , forced )
+### :large_blue_diamond: ENT:OnDrop( ply , forced )
 Called when this entity is finally dropped from a player, you should reset your per-player variables here.
 
 In the case of the jetpack, the entity keeps flying when the player dies while using it or if it was a forced drop.
 
 **The default behavior of this function is to do nothing.**
 
-### :large_blue_circle: ENT:CanPlayerEditVariable( ply , key , val , editor )
+### :large_blue_diamond: ENT:CanPlayerEditVariable( ply , key , val , editor )
 Called when the player wants to edit any datatable variable ( that are exposed, of course ) with sandbox's edit menu.
 Key and Val arguments are both strings, and editor is the table that was assigned during DefineNWVar ( if there was one ).
 
@@ -20,33 +20,33 @@ You can return false to not allow the player to edit the specified key, in case 
 
 **The default behavior of this function is to do nothing.**
 
-### :large_blue_circle: ENT:CanEditKey( ply , val , editor )
+### :large_blue_diamond: ENT:CanEditKey( ply , val , editor )
 Same as above, but only called when "Key" is modified, which is the button on the keyboard ( or mouse or gamepad ) that should be pressed to trigger the "InButton".
 
 This function is not called if the button is deemed not allowed in the first place ( used by ENT.KeyAllowedFlags )
 
 **The default behavior of this function is to only allow editing by the owning player or by anyone when not carried.**
 
-### :large_blue_circle: ENT:CanAttach( ply )
+### :large_blue_diamond: ENT:CanAttach( ply )
 Called when the player wants to pickup this entity, return false to stop the pickup.
 
 This is not called when the pickup is forced, which is why this function does not have that argument.
 
 **The default behavior of this function is to do nothing.**
 
-### :large_blue_circle: ENT:CanDrop( ply )
+### :large_blue_diamond: ENT:CanDrop( ply )
 Called when the player wants to drop this entity, return false to stop the drop.
 
 This is not called when the drop is forced, which is why this function does not have that argument.
 
 **The default behavior of this function is to do nothing.**
 
-### :large_blue_circle: ENT:OnInitPhysics( physobj )
+### :large_blue_diamond: ENT:OnInitPhysics( physobj )
 Called after the physics object has been intialized, and you want to modify some parameters such as mass or collision group.
 
 **The default behavior of this function is to do nothing.**
 
-### :large_blue_circle: ENT:OnRemovePhysics( physobj )
+### :large_blue_diamond: ENT:OnRemovePhysics( physobj )
 Called before the physics object is removed.
 
 **The default behavior of this function is to do nothing.**
