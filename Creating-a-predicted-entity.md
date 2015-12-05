@@ -36,3 +36,22 @@ Now, the most important step for the entity to be drawn on the player, is to def
 	}
 
 BoneName defines the bone to attach us on, and the rest should be self-explanatory.
+
+And as usual, for a spawnable entity ( at least in the case of sandbox ) we need to define the spawn function.
+
+	function ENT:SpawnFunction( ply, tr, ClassName )
+
+		if not tr.Hit then return end
+
+		local SpawnPos = tr.HitPos + tr.HitNormal * 36
+
+		local ent = ents.Create( ClassName )
+		ent:SetSlotName( ClassName )
+		ent:SetPos( SpawnPos )
+		ent:SetAngles( Angle( 0 , 0 , 180 ) )
+		ent:Spawn()
+		return ent
+
+	end
+
+Note the addition of ent:SetSlotName, by default you can only carry one of the same item, but you can of course dynamically change it there.
