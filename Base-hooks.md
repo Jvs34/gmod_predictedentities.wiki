@@ -94,7 +94,7 @@ Return true to override the default behavior from the main hook.
 
 **The default behavior of this function is to do nothing.**
 
-### :large_orange_diamond: :large_blue_diamond: HandleAnimationEventOverride( ply , event , data )
+### :large_orange_diamond: :large_blue_diamond: ENT:HandleAnimationEventOverride( ply , event , data )
 Called when an animation event has been triggered, return the ACTIVITY you want to be played instead, or just play the gesture here yourself.
 
 Return ACT_INVALID when you find your event and data to stop other hooks from handling it.
