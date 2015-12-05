@@ -40,3 +40,13 @@ Called when the player wants to drop this entity, return false to stop the drop.
 This is not called when the drop is forced, which is why this function does not have that argument.
 
 **The default behavior of this function is to do nothing.**
+
+### :large_blue_circle: ENT:OnInitPhysics( physobj )
+Called after the physics object has been intialized, and you want to modify some parameters such as mass or collision group.
+
+**The default behavior of this function is to do nothing.**
+
+### :large_blue_circle: ENT:OnRemovePhysics( physobj )
+Called before the physics object is removed.
+
+**The default behavior of this function is to do nothing.**
