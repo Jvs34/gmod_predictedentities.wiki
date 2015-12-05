@@ -20,9 +20,12 @@ Now that's done, we need to configure some of the main static variables, such as
 	ENT.AttachesToPlayer = true
 	if SERVER then
 		ENT.ShowPickupNotice = true
+		ENT.DropOnDeath = true
 	end
 
 This will simply tell the entity base to attach the entity to the player and to show the classic item pickup notices, by emitting a pickup sound and calling the [pickup hook](http://wiki.garrysmod.com/page/GM/HUDItemPickedUp).
+
+Also, DropOnDeath will detach the entity on the player's death.
 
 Now, the most important step for the entity to be drawn on the player, is to define WHERE to draw it on.
 
