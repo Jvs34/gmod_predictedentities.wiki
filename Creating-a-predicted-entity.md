@@ -20,3 +20,13 @@ Now that's done, we need to configure some of the main static variables, such as
 	end
 
 This will simply tell the entity base to show the classic item pickup notices, by emitting a pickup sound and calling the [pickup hook](http://wiki.garrysmod.com/page/GM/HUDItemPickedUp).
+
+Now, the most important step for the entity to be drawn on the player, is to define WHERE to draw it on.
+
+	ENT.AttachmentInfo = {
+		BoneName = "ValveBiped.Bip01_Spine2",
+		OffsetVec = Vector( 3 , -5.6 , 0 ),
+		OffsetAng = Angle( 180 , 90 , -90 ),
+	}
+
+BoneName defines the bone to attach us on, and the rest should be self-explanatory.
