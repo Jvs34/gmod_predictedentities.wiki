@@ -169,6 +169,7 @@ Just utility code for resetting the jump variables here.
 		end
 	end
 OnAttach and OnDrop are usually where you would want to reset SOME of the variables of the entity, in case they're tied to a singular player.
+
 	if CLIENT then
 
 		function ENT:Draw( flags )
