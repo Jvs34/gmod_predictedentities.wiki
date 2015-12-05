@@ -3,6 +3,8 @@ In most cases, the answer is yes, you want to use this entity like a pickup.
 
 Let's use an example from Half Life 1, a pickup like... the jump pack.
 
+The already finished entity is [here](https://github.com/Jvs34/gmod-predictedentities/blob/master/lua/entities/sent_longjump.lua).
+
 First off, we need to derive from the predicted entity base, like so.
 Note that in my case, I always define entities in the same script file, in this case it's "sent_longjump.lua", but of course, you can use the classic method of separating the files, should you want to.
 
