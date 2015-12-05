@@ -87,6 +87,11 @@ The third argument of DefineNWVar is to allow that variable to be editable or no
 After setting the model we will need to call InitPhysics(), which is an utility function which we'll only need to call once here, as picking up and dropping an entity will properly remove the physics and initialize them when necessary.
 The InButton is a special variable that is needed in some cases, if we need our entity to respond to that particular button, with self:IsKeyDown, I'll explain that in another page.
 
+	function ENT:ResetVars()
+		self:SetLongJumping( false )
+		self:SetDoLongJump( false )
+	end
+
 	function ENT:Think()
 		return BaseClass.Think( self )
 	end
@@ -116,3 +121,68 @@ So now we have our entity, we need to make it do something.
 	end
 
 This function corresponds to SetupMove, and in our case we use it to check if the player is crouch-jumping, and if he is, we initiate the longjump, but we won't add the velocity here just yet.
+
+	function ENT:PredictedFinishMove( owner , data )
+		if self:GetDoLongJump() then
+		
+			local ang = data:GetMoveAngles()
+			ang.p = 0
+			
+			local forward = ang:Forward()
+			
+			self:SetLongJumping( true )
+			self:EmitPESound( "HL2Player.SprintStart" , 125 , 1 , 100 , nil , true )
+			owner:ViewPunch( Angle( -5 , 0 , 0 ) )
+			
+			local vel = forward * self:GetLongJumpSpeed() * 1.6
+			
+			vel.z = math.sqrt( 2 * sv_gravity:GetFloat() * ( owner:GetJumpPower() / 4 ) )
+			
+			data:SetVelocity(  vel )
+			self:SetDoLongJump( false )
+			
+		end
+	end
+But instead here, we check if we have intiated the jump and then apply the velocity which is a (mostly) direct port of hl1's longjump code, but adapted for gmod's variables and the one defined in our entity.
+
+	function ENT:PredictedHitGround( ply , inwater , onfloater , speed )
+		self:ResetVars()
+	end
+
+Just utility code for resetting the jump variables here.
+
+	if SERVER then
+		
+		function ENT:OnAttach( ply )
+			self:ResetVars()
+		end
+
+		function ENT:OnDrop( ply , forced )
+			self:ResetVars()
+		end
+
+		function ENT:OnInitPhysics( physobj )
+			if IsValid( physobj ) then
+				physobj:SetMass( 75 )
+			end
+			self:SetCollisionGroup( COLLISION_GROUP_NONE )
+		end
+	end
+OnAttach and OnDrop are usually where you would want to reset SOME of the variables of the entity, in case they're tied to a singular player.
+	if CLIENT then
+
+		function ENT:Draw( flags )
+			local pos , ang = self:GetCustomParentOrigin()
+			if pos and ang then
+				self:SetPos( pos )
+				self:SetAngles( ang )
+				self:SetupBones()
+			end
+			
+			self:DrawModel( flags )
+		end
+		
+	end
+
+And finally, in case we need to draw some special stuff on the entity, redefine ENT:Draw().
+The reason we're doing this is that it using CalcAbsolutePosition is not always reliable during draw, as the position is cached and the entity will seem to lag behind on other players.
