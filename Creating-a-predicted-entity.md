@@ -12,3 +12,11 @@ Note that in my case, I always define entities in the same script file, in this 
 
 	ENT.Spawnable = true
 	ENT.PrintName = "Long jump module"
+
+Now that's done, we need to configure some of the main static variables, such as:
+
+	if SERVER then
+		ENT.ShowPickupNotice = true
+	end
+
+This will simply tell the entity base to show the classic item pickup notices, by emitting a pickup sound and calling the [pickup hook](http://wiki.garrysmod.com/page/GM/HUDItemPickedUp).
