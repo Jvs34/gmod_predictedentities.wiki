@@ -100,3 +100,10 @@ Called when an animation event has been triggered, return the ACTIVITY you want 
 Return ACT_INVALID when you find your event and data to stop other hooks from handling it.
 
 **The default behavior of this function is to do nothing.**
+
+## :large_orange_diamond: :large_blue_diamond: ENT:PredictedStartCommand( ply , cmd )
+## :large_orange_diamond: :large_blue_diamond: ENT:PredictedSetupMove( ply , mv , cmd )
+## :large_orange_diamond: :large_blue_diamond: ENT:PredictedMove( ply , mv )
+## :large_orange_diamond: :large_blue_diamond: ENT:PredictedThink( ply , mv )
+## :large_orange_diamond: :large_blue_diamond: ENT:PredictedFinishMove( ply , mv )
+## :large_orange_diamond: :large_blue_diamond: ENT:PredictedHitGround( ply , inwater , onfloater , speed )
