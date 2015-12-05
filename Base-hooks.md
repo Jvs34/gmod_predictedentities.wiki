@@ -50,3 +50,10 @@ Called after the physics object has been intialized, and you want to modify some
 Called before the physics object is removed.
 
 **The default behavior of this function is to do nothing.**
+
+### :large_orange_diamond: ENT:HandleLoopingSounds()
+Called during prediction or normal entity hook, but never for both at the same time.
+
+You should play your looping sounds here, based on your networked variables.
+
+**The default behavior of this function is to do nothing.**
