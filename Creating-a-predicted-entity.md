@@ -187,3 +187,7 @@ OnAttach and OnDrop are usually where you would want to reset SOME of the variab
 
 And finally, in case we need to draw some special stuff on the entity, redefine ENT:Draw().
 The reason we're doing this is that it using CalcAbsolutePosition is not always reliable during draw, as the position is cached and the entity will seem to lag behind on other players.
+
+This is the easiest case I could think of for an example of this entity base.
+
+Of course, being an entity base , you could do some fancy things like making the entity continuing to function on its own after being dropped, like the jetpack does. 
