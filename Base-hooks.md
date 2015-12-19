@@ -7,7 +7,7 @@ Called when this entity is finally attached to a player, you should use this fun
 
 ### :large_blue_diamond: ENT:OnDrop( ply , forced )
 Called when this entity is finally dropped from a player, you should reset your per-player variables here.
-
+The player parameter might be NULL.
 In the case of the jetpack, the entity keeps flying when the player dies while using it or if it was a forced drop.
 
 **The default behavior of this function is to do nothing.**
