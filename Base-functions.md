@@ -118,3 +118,14 @@ Checks if the previously assigned button is being held  by the current player or
 ### :large_orange_diamond: :large_blue_diamond: ENT:WasKeyPressed( mv )
 Checks if the previously assigned button was pressed  by the current player or the movedata supplied to it.
 
+### :large_orange_diamond: :large_blue_diamond: ENT:IsValidButton( btn )
+Checks if the supplied button code is valid.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:IsKeyboardButton( btn )
+Checks if the supplied button code is valid.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:IsJoystickButton( btn )
+Checks if the supplied button code is valid.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:IsKeyAllowed( btn )
+Checks if the supplied button code is allowed by our ENT.KeyAllowedFlags.
