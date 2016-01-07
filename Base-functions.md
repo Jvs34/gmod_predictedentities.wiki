@@ -28,11 +28,6 @@ What this does is to allow the entity to have personal hooks that will be remove
 
 Of course you still need to check if the arguments of the hook have anything to do with your entity, such as checking if the player passed in the hook is your controller.
 
-### :large_orange_diamond: :large_blue_diamond: ENT:HandleHooks()
-**This is an internal function and you should not call this**
-
-Checks if any of the hooks created by this entity have been deleted and readds them.
-
 ### :large_orange_diamond: :large_blue_diamond: ENT:GetControllingPlayer()
 
 Returns the controlling player of this entity, this may or may not be the same as its ENT:GetParent(), since some predicted entities may not actually be parented to the player.
@@ -92,4 +87,34 @@ It will also fail if the gamemode or coder of the entity say not to pickup the e
 Drops the entity from the current player (if any)
 
 It will fail if the gamemode or coder don't want the entity to be dropped just yet, however those checks will be overridden by setting forced to true
+
+### :large_blue_diamond: ENT:SendItemMessage( ply , dropped )
+**This is an internal function and you should not call this**
+
+Sends a net message to the player to trigger the clientside entity pickup hooks, as to show the message on the hud whether this entity is picked up or dropped.
+
+It also plays a sound.
+
+### :large_orange_diamond: ENT:IsCarriedByLocalPlayer( checkspectator )
+Simple wrapper around ENT:IsCarriedBy but automatically fills in LocalPlayer() as the player argument while also passing the checkspectator argument.
+
+### :large_orange_diamond: ENT:ShouldDrawLocalPlayer( checkspectator )
+Checks if the LocalPlayer() can be actually drawn or not, does not seem to work all that well when called by spectators.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:IsAttached()
+Utility function that checks if the current controlling player is the entity's parent and owner.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:IsCarried()
+Utility function that simply checks if the current entity is carried at all, automatically fills in ENT:IsCarriedBy with ENT:GetControllingPlayer()
+
+### :large_orange_diamond: :large_blue_diamond: ENT:IsCarriedBy( ply , checkspectator )
+Checks if this entity is currently being carried by the supplied player, in case of checkspectator, it checks who the player is spectating instead
+
+This is very useful for the ENT:InstallHook approach, as we only want to use the hook when the right player is passed to it.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:IsKeyDown( mv )
+Checks if the previously assigned button is being held  by the current player or the movedata supplied to it.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:WasKeyPressed( mv )
+Checks if the previously assigned button was pressed  by the current player or the movedata supplied to it.
 
