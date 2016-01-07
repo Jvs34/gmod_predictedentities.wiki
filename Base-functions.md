@@ -82,3 +82,14 @@ Calls the whole chain of functions to initialize the physics, this should only e
 
 Calls the whole chain of functions to remove the physics, this is automatically called by dropping the entity, so you should never call this on your own.
 
+### :large_blue_diamond: ENT:Attach( ply , forced )
+Attaches the entity to the given player, if forced is true, we will force drop this entity from the current owner and attach to the given one
+
+This will fail if the given player already has something occupying the slot
+It will also fail if the gamemode or coder of the entity say not to pickup the entity yet, however those checks will be overridden by setting forced to true
+
+### :large_blue_diamond: ENT:Drop( forced )
+Drops the entity from the current player (if any)
+
+It will fail if the gamemode or coder don't want the entity to be dropped just yet, however those checks will be overridden by setting forced to true
+
