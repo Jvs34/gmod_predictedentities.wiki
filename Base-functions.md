@@ -73,3 +73,12 @@ Returns the keyboard/mouse/gamepad button the player/coder assigned to trigger t
 
 ### :large_orange_diamond: :large_blue_diamond: ENT:SetKey( int )
 Can be called during ENT:Initialize() , however, this is editable by the player with the edit menu, and can be set to a keyboard/mouse/gamepad button
+
+### :large_blue_diamond: ENT:InitPhysics()
+Calls the whole chain of functions to initialize the physics, this should only ever be called once during ENT:Initialize(), picking up and dropping the entity will automatically call the rest.
+
+### :large_blue_diamond: ENT:RemovePhysics()
+**This is an internal function and you should not call this**
+
+Calls the whole chain of functions to remove the physics, this is automatically called by dropping the entity, so you should never call this on your own.
+
