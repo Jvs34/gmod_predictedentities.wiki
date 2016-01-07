@@ -75,7 +75,7 @@ Calls the whole chain of functions to initialize the physics, this should only e
 ### :large_blue_diamond: ENT:RemovePhysics()
 **This is an internal function and you should not call this**
 
-Calls the whole chain of functions to remove the physics, this is automatically called by dropping the entity, so you should never call this on your own.
+Calls the whole chain of functions to remove the physics, this is automatically called by attaching the entity, so you should never call this on your own.
 
 ### :large_blue_diamond: ENT:Attach( ply , forced )
 Attaches the entity to the given player, if forced is true, we will force drop this entity from the current owner and attach to the given one
