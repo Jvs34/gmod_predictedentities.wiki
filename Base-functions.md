@@ -14,6 +14,8 @@ minval and maxval are simply arbitrary values that you'll have to check on your 
 
 customelement can allow you to use a different prop edit derma element if you so choose, otherwise a default one will be used instead
 
+beautiful name is just a better name that you can show when the entity needs to be edited
+
 ### :large_orange_diamond: :large_blue_diamond: ENT:InstallHook( hookname , handler , iscallback )
 
 Call this during ENT:Initialize(), this will do two things depending on the iscallback argument.
