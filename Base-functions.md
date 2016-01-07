@@ -53,3 +53,23 @@ Returns the slotname of this entity, should never be an empty string.
 Sets the slotname for the entity to use, since this slotname will be saved on ply:SetNWEntity, try not to use something common, even the classname of your entity should be fine.
 
 This should only be called when the entity is not being carried.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:GetNextFire()
+Utility accessor, pretty much equivalent to WEAPON:GetNextPrimaryFire()
+
+### :large_orange_diamond: :large_blue_diamond: ENT:SetNextFire( float )
+Utility accessor, pretty much equivalent to WEAPON:SetNextPrimaryFire()
+
+### :large_orange_diamond: :large_blue_diamond: ENT:GetInButton()
+Returns the IN_ button assigned to trigger this entity.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:SetInButton( int )
+Sets the IN_ button assigned to trigger this entity.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:GetKey()
+**This is an internal function and you should not call this**
+
+Returns the keyboard/mouse/gamepad button the player/coder assigned to trigger this entity.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:SetKey( int )
+Can be called during ENT:Initialize() , however, this is editable by the player with the edit menu, and can be set to a keyboard/mouse/gamepad button
