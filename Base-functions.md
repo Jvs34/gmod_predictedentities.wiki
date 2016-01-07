@@ -27,3 +27,12 @@ If it is a callback, self:AddCallback( hookname , handler ) will be used instead
 What this does is to allow the entity to have personal hooks that will be removed upon entity deletion.
 
 Of course you still need to check if the arguments of the hook have anything to do with your entity, such as checking if the player passed in the hook is your controller.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:HandleHooks()
+**This is an internal function and you should not call this**
+
+Checks if any of the hooks created by this entity have been deleted and readds them.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:GetControllingPlayer()
+
+Returns the controlling player of this entity, this may or may not be the same as its ENT:GetParent(), since some predicted entities may not actually be parented to the player.
