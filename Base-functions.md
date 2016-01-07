@@ -1,0 +1,27 @@
+These are all the _important_ base functions of this entity base, anything created by derived entities will not be listed here.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:DefineNWVar( dttype , dtname , editable , beautifulname , minval , maxval , customelement , filt )
+
+Call this during ENT:SetupDataTables like you normally would, all arguments after dtname are optional.
+
+This will automatically try to fit in the dtvars in the available slots, but always keep in mind that the max dtvars is GMOD_MAXDTVARS (which is usually 32 unless an update shrinks them down)
+
+dttype is the same as the one you would use with ENT:NetworkVar( type , index , name )
+
+editable is a boolean that when true will simply show the element in the edit menu of the entity
+
+minval and maxval are simply arbitrary values that you'll have to check on your own with a custom element, or even in the ENT:CanPlayerEditVariable hook
+
+customelement can allow you to use a different prop edit derma element if you so choose, otherwise a default one will be used instead
+
+### :large_orange_diamond: :large_blue_diamond: ENT:InstallHook( hookname , handler , iscallback )
+
+Call this during ENT:Initialize(), this will do two things depending on the iscallback argument.
+
+If it's not a callback, hook.Add( hookname, self , handler ) will be called, and the hook will always be checked in case it is removed prematurely (which it might happen on the client)
+
+If it is a callback, self:AddCallback( hookname , handler ) will be used instead just once.
+
+What this does is to allow the entity to have personal hooks that will be removed upon entity deletion.
+
+Of course you still need to check if the arguments of the hook have anything to do with your entity, such as checking if the player passed in the hook is your controller.
