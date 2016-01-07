@@ -124,8 +124,30 @@ Checks if the supplied button code is valid.
 ### :large_orange_diamond: :large_blue_diamond: ENT:IsKeyboardButton( btn )
 Checks if the supplied button code is valid.
 
+### :large_orange_diamond: :large_blue_diamond: ENT:IsMouseButton( btn )
+Checks if the supplied button code is valid.
+
 ### :large_orange_diamond: :large_blue_diamond: ENT:IsJoystickButton( btn )
 Checks if the supplied button code is valid.
 
 ### :large_orange_diamond: :large_blue_diamond: ENT:IsKeyAllowed( btn )
 Checks if the supplied button code is allowed by our ENT.KeyAllowedFlags.
+This is used internally ENT:HandleCanEditVariable and ENT:HandleButtonBind to handle whether the user can assign that button to the entity and/or use it within the entity itself.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:BackupMoveData( mv )
+Utility function that backs up the supplied movedata into a table and clears all the data on the original object, it can then restored by ENT:RestoreMoveData
+
+### :large_orange_diamond: :large_blue_diamond: ENT:RestoreMoveData( mv , sv )
+Utility function that restores the table into the supplied movedata.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:GetCustomParentOrigin()
+Returns world position and angles of our location when attached to a player.
+
+When this entity is not carried this function will return nothing.
+
+This function is used internally by the ENT:CalcAbsolutePosition function to override the normal source parenting rule, also it's a good idea to use this in your ENT:Draw function to always make sure we're drawing in the correct position, as the hook is only called when recomputing the position.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:EmitPESound( soundname , level , pitch , volume , chan , predicted , ply , worldpos )
+This basically makes ENT:EmitSound work nicely during prediction on these predicted entities, as the normal ENT:EmitSound prediction only works correctly on players and weapons due to hardcoding in the Lua binding.
+
+By setting predicted to false this function can be used as normal, otherwise the server will not send EmitSound on the ply supplied to the function.
