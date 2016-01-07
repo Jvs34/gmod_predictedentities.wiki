@@ -36,3 +36,6 @@ Checks if any of the hooks created by this entity have been deleted and readds t
 ### :large_orange_diamond: :large_blue_diamond: ENT:GetControllingPlayer()
 
 Returns the controlling player of this entity, this may or may not be the same as its ENT:GetParent(), since some predicted entities may not actually be parented to the player.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:SetControllingPlayer( ent )
+**This is an internal function and you should not call this**
