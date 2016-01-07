@@ -39,3 +39,17 @@ Returns the controlling player of this entity, this may or may not be the same a
 
 ### :large_orange_diamond: :large_blue_diamond: ENT:SetControllingPlayer( ent )
 **This is an internal function and you should not call this**
+
+### :large_orange_diamond: :large_blue_diamond: ENT:GetBeingHeld( bool )
+Pretty much a shared version of ENT:IsPlayerHolding(), internally used for avoiding enabling prediction when held and used in the jetpack to not apply forces when held.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:SetBeingHeld( bool )
+**This is an internal function and you should not call this**
+
+### :large_orange_diamond: :large_blue_diamond: ENT:GetSlotName()
+Returns the slotname of this entity, should never be an empty string.
+
+### :large_orange_diamond: :large_blue_diamond: ENT:SetSlotName( string )
+Sets the slotname for the entity to use, since this slotname will be saved on ply:SetNWEntity, try not to use something common, even the classname of your entity should be fine.
+
+This should only be called when the entity is not being carried.
