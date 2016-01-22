@@ -36,6 +36,30 @@ Defines whether or not we should play a pickup sound and show a pickup notice on
 
 Makes the entity only network itself to the controlling player and whoever spectates him
 
+### :large_orange_diamond: :large_blue_diamond: ENT.KeyAllowedKeyboard
+
+**Number (bitflags)**
+
+**This is an internal variable and you should not modify this**
+
+### :large_orange_diamond: :large_blue_diamond: ENT.KeyAllowedMouse
+
+**Number (bitflags)**
+
+**This is an internal variable and you should not modify this**
+
+### :large_orange_diamond: :large_blue_diamond: ENT.KeyAllowedJoystick
+
+**Number (bitflags)**
+
+**This is an internal variable and you should not modify this**
+
+### :large_orange_diamond: :large_blue_diamond: ENT.KeyAllowedAll
+
+**Number (bitflags)** , defaults to a bit sum of ENT.KeyAllowedKeyboard, ENT.KeyAllowedMouse and ENT.KeyAllowedJoystick
+
+**This is an internal variable and you should not modify this**
+
 ### :large_orange_diamond: :large_blue_diamond: ENT.KeyAllowedFlags
 
 **Number (bitflags)** , defaults to ENT.KeyAllowedAll
