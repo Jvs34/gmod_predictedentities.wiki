@@ -102,6 +102,7 @@ Return ACT_INVALID when you find your event and data to stop other hooks from ha
 **The default behavior of this function is to do nothing.**
 
 ## :large_orange_diamond: :large_blue_diamond: ENT:PredictedStartCommand( ply , cmd )
+## :large_orange_diamond: :large_blue_diamond: ENT:PredictedPlayerButtonPress( ply , btn , pressed )
 ## :large_orange_diamond: :large_blue_diamond: ENT:PredictedSetupMove( ply , mv , cmd )
 ## :large_orange_diamond: :large_blue_diamond: ENT:PredictedMove( ply , mv )
 ## :large_orange_diamond: :large_blue_diamond: ENT:PredictedThink( ply , mv )
