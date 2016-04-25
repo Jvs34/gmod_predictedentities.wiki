@@ -55,11 +55,11 @@ Utility accessor, pretty much equivalent to WEAPON:GetNextPrimaryFire()
 ### :large_orange_diamond: :large_blue_diamond: ENT:SetNextFire( float )
 Utility accessor, pretty much equivalent to WEAPON:SetNextPrimaryFire()
 
-### :large_orange_diamond: :large_blue_diamond: ENT:GetInButton()
-Returns the IN_ button assigned to trigger this entity.
+### :large_orange_diamond: :large_blue_diamond: ENT:GetKeyPressed()
+Utility accessor for the key.
 
-### :large_orange_diamond: :large_blue_diamond: ENT:SetInButton( int )
-Sets the IN_ button assigned to trigger this entity.
+### :large_orange_diamond: :large_blue_diamond: ENT:SetKeyPressed( bool )
+Utility accessor for the key.
 
 ### :large_orange_diamond: :large_blue_diamond: ENT:GetKey()
 **This is an internal function and you should not call this**
@@ -112,11 +112,8 @@ Checks if this entity is currently being carried by the supplied player, in case
 
 This is very useful for the ENT:InstallHook approach, as we only want to use the hook when the right player is passed to it.
 
-### :large_orange_diamond: :large_blue_diamond: ENT:IsKeyDown( mv )
-Checks if the previously assigned button is being held  by the current player or the movedata supplied to it.
-
-### :large_orange_diamond: :large_blue_diamond: ENT:WasKeyPressed( mv )
-Checks if the previously assigned button was pressed  by the current player or the movedata supplied to it.
+### :large_orange_diamond: :large_blue_diamond: ENT:IsKeyDown()
+Checks if the previously assigned button is being held down.
 
 ### :large_orange_diamond: :large_blue_diamond: ENT:IsValidButton( btn )
 Checks if the supplied button code is valid.
